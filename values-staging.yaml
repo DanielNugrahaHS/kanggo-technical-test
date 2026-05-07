@@ -1,0 +1,36 @@
+namespaces:
+  - b2c-staging
+  - b2b-staging
+
+permissions:
+  - role: basic-role
+    users:
+      - elkoadp@gmail.com
+    rules:
+      - apiGroups: [""]
+        resources: ["pods"]
+        verbs: ["get", "list"]
+
+  - role: portforward-role
+    users:
+      - elkoadp@gmail.com
+    rules:
+      - apiGroups: ["apps"]
+        resources: ["service"]
+        verbs: ["get", "list", "create", "update", "delete"]
+  
+  - role: env-reader
+    users:
+      - elkoadp@gmail.com
+    rules:
+      - apiGroups: ["apps"]
+        resources: ["configmap"]
+        verbs: ["get", "list"]
+
+  - role: manage-deployment
+    users:
+      - elkoadp@gmail.com
+    rules:
+      - apiGroups: ["apps"]
+        resources: ["deployments"]
+        verbs: ["get", "list", "create", "update", "delete"]
